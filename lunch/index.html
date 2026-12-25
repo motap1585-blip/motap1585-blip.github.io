@@ -90,7 +90,7 @@ function draw(){var sd=reg(st.sd);rows=(D.rows[sd.id]||[]).slice();
  $('jsl').innerHTML=r.length?r.slice(0,st.shown).map(function(s){return card(s,sd)}).join(''):"<li>"+esc(sd.n?'조건에 맞는 집이 없어요. 다른 곳을 고르거나 찾는 말을 바꿔 보세요.':sd.name+'은 아직 준비 중이에요. 다른 시·도를 골라 보세요.')+"</li>";
  $('jsm').style.display=r.length>st.shown?'':'none';$('jsm').textContent='더 보기 ('+(r.length-st.shown)+'곳 더)';
  if(sd.intro)$('jssi').textContent=sd.intro;
- $('jssl').innerHTML=sd.src.length?sd.src.map(function(x){return "<li><a href='"+esc(/^https:\/\//.test(x[1])?x[1]:'#')+"' rel='nofollow'>"+esc(x[0])+"</a>"+(x[2]||[]).map(function(e){return " · <a href='"+esc(/^https:\/\//.test(e[1])?e[1]:'#')+"' rel='nofollow'>"+esc(e[0])+"</a>"}).join('')+(x[3]?' · '+esc(x[3]):'')+"</li>"}).join(''):"<li>"+esc(sd.name)+"은 아직 자료가 없어요.</li>";
+ $('jssl').innerHTML=sd.src.length?sd.src.map(function(x){return "<li>"+x.filter(function(v){return typeof v==='string'&&v}).map(esc).join(' · ')+"</li>"}).join(''):"<li>"+esc(sd.name)+"은 아직 자료가 없어요.</li>";
  $('jssm').innerHTML=(sd.asof?[esc(sd.asof)+' 기준 자료예요.']:[]).concat((sd.meta||[]).map(esc)).join('<br>')}
 function reset(){st.shown=PAGE;draw()}
 function start(){D=window.JEOMSIM;if(!D){$('jsc').textContent='목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.';return}
