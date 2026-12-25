@@ -77,14 +77,15 @@ function won(n){return Number(n).toLocaleString('ko-KR')+'원'}
 function reg(id){for(var i=0;i<D.regions.length;i++)if(D.regions[i].id===id)return D.regions[i];return null}
 function chips(el,list,cur,all,key){el.innerHTML=list.length?['' ].concat(list).map(function(v,i){return "<button type=button data-"+key+"='"+esc(v)+"' aria-pressed='"+(v===cur)+"'>"+(v?esc(v):esc(all))+"</button>"}).join(''):'';el.style.display=list.length?'':'none'}
 function link(s){return s[7].map(function(l){return l[1]?"<a href='https://place.map.kakao.com/"+encodeURIComponent(l[1])+"' rel='nofollow'>"+(l[0]?'카카오맵 '+esc(l[0]):'카카오맵에서 보기')+"</a>":"<a href='https://map.kakao.com/?q="+encodeURIComponent(l[2]||s[2])+"' rel='nofollow'>카카오맵에서 찾기</a><span class=k>다른 지점이 먼저 나올 수 있어요</span>"}).join('')}
-function card(s,sd){return "<li><span class=nm>"+esc(s[2])+(s[8]?"<span class=ck>가게 확인 중</span>":"")+"</span><span class=pr>약 "+won(s[5])+"</span><span class=k>"+(s[3]?esc(s[3])+' · ':'')+esc(sd.name)+' '+esc(s[1])+(s[4]?' '+esc(s[4]):'')+"</span><span class='k rt'>한 사람 값</span><span class=k>공공기관 "+Number(s[6])+"번</span><span class=ln>"+link(s)+"</span></li>"}
+function pv(s){return s[5]==null?1e9:s[5]}
+function card(s,sd){return "<li><span class=nm>"+esc(s[2])+(s[8]?"<span class=ck>가게 확인 중</span>":"")+"</span><span class=pr>"+(s[5]==null?"값 정보 없음":"약 "+won(s[5]))+"</span><span class=k>"+(s[3]?esc(s[3])+' · ':'')+esc(sd.name)+' '+esc(s[1])+(s[4]?' '+esc(s[4]):'')+"</span><span class='k rt'>"+(s[5]==null?'':'한 사람 값')+"</span><span class=k>공공기관 "+Number(s[6])+"번</span><span class=ln>"+link(s)+"</span></li>"}
 function draw(){var sd=reg(st.sd);rows=(D.rows[sd.id]||[]).slice();
  chips($('jsgu'),sd.gu,st.gu,sd.name+' 전체','g');
  chips($('jsdn'),(sd.dong||{})[st.gu]||[],st.dn,st.gu+' 전체','d');
  $('jsso').innerHTML=['많이 간 순','값이 싼 순'].map(function(t,i){return "<button type=button data-o='"+i+"' aria-pressed='"+(i===st.o)+"'>"+t+"</button>"}).join('');
  var q=st.q.replace(/\s/g,'');
  var r=rows.filter(function(s){return (!st.gu||s[1]===st.gu)&&(!st.dn||s[4]===st.dn)&&(!q||(s[2]+s[3]+s[4]+s[1]+(s[9]||'')).replace(/\s/g,'').indexOf(q)>=0)});
- r.sort(st.o?function(a,b){return a[5]-b[5]||b[6]-a[6]}:function(a,b){return b[6]-a[6]||a[5]-b[5]});
+ r.sort(st.o?function(a,b){return pv(a)-pv(b)||b[6]-a[6]}:function(a,b){return b[6]-a[6]||pv(a)-pv(b)});
  $('jsc').textContent=r.length?r.length+'곳':'';
  $('jsl').innerHTML=r.length?r.slice(0,st.shown).map(function(s){return card(s,sd)}).join(''):"<li>"+esc(sd.n?'조건에 맞는 집이 없어요. 다른 곳을 고르거나 찾는 말을 바꿔 보세요.':sd.name+'은 아직 준비 중이에요. 다른 시·도를 골라 보세요.')+"</li>";
  $('jsm').style.display=r.length>st.shown?'':'none';$('jsm').textContent='더 보기 ('+(r.length-st.shown)+'곳 더)';
