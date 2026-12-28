@@ -30,10 +30,12 @@ h2{font-size:1.2rem;margin:0 0 .7em;letter-spacing:-.01em}
 .chips a small{color:var(--mute);font-size:.8rem;font-variant-numeric:tabular-nums}
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
-.card .no{grid-row:1/4;font-size:.8rem;color:var(--mute);min-width:1.6em;text-align:right;padding-top:3px;font-variant-numeric:tabular-nums}
+.card .no{grid-row:1/5;font-size:.8rem;color:var(--mute);min-width:1.6em;text-align:right;padding-top:3px;font-variant-numeric:tabular-nums}
 .card .t{font-weight:700;font-size:1.04rem;text-decoration:none;color:var(--ink);line-height:1.45}
 .card .t:hover{color:var(--link);text-decoration:underline}
 .card p{margin:2px 0 6px;color:var(--ink2);font-size:.92rem}
+.card p.who{grid-column:2;margin:0 0 2px;color:var(--ink);font-size:.9rem;font-weight:600}.card p.who>span{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--link);border-radius:4px;padding:0 6px;margin-right:4px;vertical-align:1px}.card p.who .amt{color:#c2410c;font-weight:700;white-space:nowrap}
+.regtop{margin:0 0 18px;padding:14px 16px;background:var(--card);border:2px solid var(--link);border-radius:var(--r)}.regtop h2{margin:0 0 8px;font-size:1.1rem}.regtop .chips{margin:0;gap:6px}.regtop .chips a{padding:6px 11px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.82rem;color:var(--mute)}
 .bd{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink2);border:1px solid var(--line);font-size:.8rem;white-space:nowrap;max-width:100%}
 .bd.txt{white-space:normal;overflow-wrap:anywhere;word-break:keep-all;line-height:1.45}
